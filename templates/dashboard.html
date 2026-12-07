@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% set admin = page == 'admin-dashboard' %}
+{% block title %}{{ 'Administration' if admin else 'My accommodation' }}{% endblock %}
+{% block content %}
+<!-- The backend checks the user's role before rendering this page. -->
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <p class="eyebrow">{{ 'ADMINISTRATION' if admin else 'STUDENT PORTAL' }}</p>
+        <h2>{{ 'Accommodation manager' if admin else 'My accommodation' }}</h2><a href="#overview">Overview</a><a
+            href="#reservations">{{ 'All reservations' if admin else 'My bookings' }}</a>{% if admin %}<a
+            href="#manage-rooms">Manage rooms</a>{% if user.role == 'admin' %}<a href="#rules">Trimester rules</a><a
+            href="#audit">Activity log</a>{% endif %}{% else %}<a href="/#accommodation">Find accommodation</a><a
+            href="#notifications">Notifications</a>{% endif %}<button class="btn btn-outline-light mt-4"
+            id="logout">Sign out</button>
+    </aside>
+    <div class="dashboard-main">
+        <div class="dashboard-heading" id="overview">
+            <div>
+                <p class="eyebrow dark">{{ 'CONTROL CENTRE' if admin else 'YOUR STUDENT SPACE' }}</p>
+                <h1>{{ 'Admin dashboard' if admin else 'Student dashboard' }}</h1>
+                <p>Welcome, {{ user.name }}.</p>
+            </div><span class="role-tag">{{ user.role }}</span>
+        </div>
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="dashboard">Loading your dashboard…</div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% set admin = page == 'admin-login' %}
+{% set register = page == 'student-register' %}
+{% block title %}{{ 'Admin login' if admin else ('Student registration' if register else 'Student login') }}{% endblock
+%}
+{% block content %}
+<!-- Different sign-in routes; administrator accounts are provisioned privately. -->
+<section class="auth-layout">
+    <aside class="auth-art">
+        <div class="eyebrow">{{ 'STAFF SERVICES' if admin else 'STUDENT SERVICES' }}</div>
+        <h1>{{ 'Manage accommodation.' if admin else 'Your next chapter starts here.' }}</h1>
+        <p>{{ 'Manage inventory, trimester capacity and reservations in one place.' if admin else 'Find your space and
+            manage your accommodation online.' }}</p><span class="art-caption">NAPS / STUDENT LIVING</span>
+    </aside>
+    <div class="auth-content">
+        <div class="auth-form">
+            <p class="eyebrow dark">{{ 'AUTHORISED STAFF ONLY' if admin else 'STUDENT PORTAL' }}</p>
+            <h2>{{ 'Administrator login' if admin else ('Create your account' if register else 'Student login') }}</h2>
+            <p class="muted">{{ 'Sign in using your assigned staff account.' if admin else ('Register to start your
+                accommodation application.' if register else 'Sign in to view and manage your bookings.') }}</p>
+            <div id="message" role="status" aria-live="polite"></div>
+            <form id="auth-form">
+                {% if register %}<label for="name" class="form-label">Full name</label><input id="name" name="name"
+                    autocomplete="name" class="form-control" required>{% endif %}
+                <label for="email" class="form-label">Email address</label><input id="email" name="email" type="email"
+                    autocomplete="username" class="form-control" required>
+                <label for="password" class="form-label">Password</label><input id="password" name="password"
+                    type="password" autocomplete="{{ 'new-password' if register else 'current-password' }}" {% if
+                    register %}minlength="12" {% endif %} class="form-control" required>{% if register %}<small>Use at
+                    least 12 characters.</small>{% endif %}
+                <button class="btn btn-primary w-100 mt-4">{{ 'Create account' if register else 'Sign in' }} →</button>
+            </form>
+            {% if not admin %}<p class="mt-4">{% if register %}Already registered? <a href="/student/login">Sign
+                    in</a>{% else %}New student? <a href="/student/register">Create an account</a>{% endif %}</p>{% else
+            %}<p class="mt-4">Student? <a href="/student/login">Use student login</a></p>{% endif %}
+            <a href="/" class="editorial-link">← Back to accommodation</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
