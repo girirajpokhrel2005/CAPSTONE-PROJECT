@@ -44,3 +44,4 @@ Configure GOOGLE_MAPS_KEY (restrict browser key), OPENWEATHER_KEY, RESEND_API_KE
 
 ## Checks
 Python and JavaScript syntax, six Jinja template renders, local asset paths, SVG and SQL schema checked in authoring environment. Flask could not be installed there. Run `python test_project.py` on your Mac after dependency installation for route, login, role, asset and reservation checks using an isolated temporary database. This does not test real API providers, browser appearance or concurrent booking.
+CONTRIBUTOR: SURAJ THAPA
