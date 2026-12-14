@@ -1,115 +1,371 @@
 {% extends 'base.html' %}
+
+{% block title %}Student Accommodation{% endblock %}
+
 {% block content %}
-<!-- Split editorial hero, inspired by university accommodation websites. -->
-<section class="hero-split">
-    <div class="hero-text">
-        <div class="breadcrumb-line">Home &nbsp; / &nbsp; Student life &nbsp; / &nbsp; Accommodation</div>
-        <div>
-            <div class="eyebrow">YOUR LIFE AT NAPS</div>
-            <h1>Accommodation<span>.</span></h1>
-            <p>Find a place to live, study and belong.</p><a href="#accommodation" class="btn btn-dark btn-lg">Explore
-                accommodation <span>→</span></a>
+
+<section class="naps-hero">
+
+    <div class="naps-hero-shade">
+
+        <div class="container naps-hero-content">
+
+            <p class="naps-hero-kicker">
+                NAPS / STUDENT LIVING
+            </p>
+
+            <h1>Accommodation</h1>
+
+            <span class="naps-hero-accent"></span>
+
+            <p>
+                Explore accommodation options for NAPS students
+            </p>
+
+            <a href="#accommodation" class="naps-hero-link">
+                Explore available rooms
+                <span aria-hidden="true">→</span>
+            </a>
+
         </div>
-        <div class="hero-index">01 &nbsp; / &nbsp; STUDENT LIVING</div>
+
     </div>
-    <div class="hero-art" role="img" aria-label="Architectural illustration of a student residence"><span>STUDENT
-            RESIDENCES · ILLUSTRATION</span></div>
+
 </section>
-<section class="container intro-section">
-    <div>
-        <p class="eyebrow dark">MAKE YOURSELF AT HOME</p>
-        <h2>A space for your<br>next chapter.</h2>
+
+
+<section class="container naps-intro">
+
+    <div class="row g-4 align-items-start">
+
+        <div class="col-lg-6">
+
+            <p class="naps-eyebrow">
+                WELCOME TO NAPS
+            </p>
+
+            <h2>
+                Find a place to call home during your studies.
+            </h2>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <p>
+                Discover comfortable student accommodation.
+                Explore private rooms, shared rooms and studios,
+                and manage your reservations through our online
+                accommodation booking system.
+            </p>
+
+            <a class="naps-text-link" href="#accommodation">
+                Explore accommodation →
+            </a>
+
+        </div>
+
     </div>
-    <div>
-        <p class="lead">Make student life easier with accommodation that fits your needs. Explore available rooms,
-            choose your trimester and manage your reservation online.</p><a class="editorial-link"
-            href="/student/register">Create your student account →</a>
-    </div>
+
 </section>
-<div class="container">
-    <aside class="availability">
-        <div class="alert-icon" aria-hidden="true">!</div>
-        <div>
-            <h3>Limited availability in T3</h3>
-            <p>Summer trimester has special capacity limits. Check available places before applying.</p>
-        </div><a href="#accommodation" class="btn btn-primary">Check availability →</a>
-    </aside>
-</div>
-<section class="container section-space">
-    <p class="eyebrow dark">FIND YOUR SPACE</p>
+
+
+<section class="container naps-section" id="types">
+
+    <p class="naps-eyebrow">FIND YOUR SPACE</p>
+
     <h2>Accommodation types</h2>
-    <div class="type-grid"><a href="#accommodation" data-filter="Private room"><span class="type-icon">01 /</span>
+
+    <div class="naps-type-grid">
+
+        <a href="#accommodation"
+           data-filter="Private room"
+           class="naps-type-card">
+
+            <span class="naps-type-number">01 /</span>
+
             <h3>Private rooms</h3>
-            <p>Your own space for rest and study.</p><b>Explore rooms →</b>
-        </a><a href="#accommodation" data-filter="Shared room"><span class="type-icon">02 /</span>
+
+            <p>Your own space for rest and study.</p>
+
+            <b>Explore rooms →</b>
+
+        </a>
+
+
+        <a href="#accommodation"
+           data-filter="Shared room"
+           class="naps-type-card">
+
+            <span class="naps-type-number">02 /</span>
+
             <h3>Shared rooms</h3>
-            <p>Connect with other students and share facilities.</p><b>Explore rooms →</b>
-        </a><a href="#accommodation" data-filter="Studio"><span class="type-icon">03 /</span>
+
+            <p>Connect with other students and share facilities.</p>
+
+            <b>Explore rooms →</b>
+
+        </a>
+
+
+        <a href="#accommodation"
+           data-filter="Studio"
+           class="naps-type-card">
+
+            <span class="naps-type-number">03 /</span>
+
             <h3>Studios</h3>
-            <p>Independent living and more personal space.</p><b>Explore rooms →</b>
-        </a></div>
+
+            <p>Independent living and more personal space.</p>
+
+            <b>Explore rooms →</b>
+
+        </a>
+
+    </div>
+
 </section>
-<section class="listings-section" id="accommodation">
-    <div class="container section-space">
-        <p class="eyebrow dark">ROOM SEARCH</p>
+
+
+<section class="naps-listings" id="accommodation">
+
+    <div class="container naps-section">
+
+        <p class="naps-eyebrow">ROOM SEARCH</p>
+
         <h2>Explore available accommodation</h2>
-        <p>Check current listings for your preferred trimester.</p>
-        <div class="row g-3 filter-panel">
-            <div class="col-md-6"><label for="search" class="form-label">Search accommodation</label><input
-                    class="form-control" id="search" placeholder="Room name or location"></div>
-            <div class="col-md-3"><label for="term" class="form-label">Trimester</label><select id="term"
-                    class="form-select">
-                    <option>T1</option>
-                    <option>T2</option>
-                    <option>T3</option>
-                </select></div>
-            <div class="col-md-3"><label for="type" class="form-label">Room type</label><select id="type"
-                    class="form-select">
+
+        <p class="naps-section-lead">
+            Check current listings for your preferred trimester.
+        </p>
+
+
+        <div class="row g-3 naps-filter-panel">
+
+            <div class="col-md-6">
+
+                <label for="search" class="form-label">
+                    Search accommodation
+                </label>
+
+                <input
+                    class="form-control"
+                    id="search"
+                    placeholder="Room name or location"
+                >
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label for="term" class="form-label">
+                    Trimester
+                </label>
+
+                <select id="term" class="form-select">
+
+                    <option value="T1">T1</option>
+                    <option value="T2">T2</option>
+                    <option value="T3">T3</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label for="type" class="form-label">
+                    Room type
+                </label>
+
+                <select id="type" class="form-select">
+
                     <option value="">All types</option>
-                    <option>Private room</option>
-                    <option>Shared room</option>
-                    <option>Studio</option>
-                </select></div>
+                    <option value="Private room">Private room</option>
+                    <option value="Shared room">Shared room</option>
+                    <option value="Studio">Studio</option>
+
+                </select>
+
+            </div>
+
         </div>
+
+
         <div id="message" role="status" aria-live="polite"></div>
+
         <div id="rooms" class="row g-4 mt-2">
-            <p>Loading accommodation…</p>
+
+            <p>Loading accommodation...</p>
+
         </div>
+
     </div>
+
 </section>
-<section class="container section-space" id="apply">
-    <p class="eyebrow dark">YOUR NEXT STEPS</p>
+
+
+<section class="container naps-section" id="apply">
+
+    <p class="naps-eyebrow">YOUR NEXT STEPS</p>
+
     <h2>How to apply</h2>
-    <div class="type-grid steps">
-        <div><span>01</span>
+
+    <div class="naps-steps-grid">
+
+        <div>
+
+            <span>01</span>
+
             <h3>Create an account</h3>
+
             <p>Register with your email address.</p>
+
         </div>
-        <div><span>02</span>
+
+
+        <div>
+
+            <span>02</span>
+
             <h3>Choose your room</h3>
-            <p>Check your trimester and reserve an available place.</p>
+
+            <p>
+                Check your trimester and reserve an available place.
+            </p>
+
         </div>
-        <div><span>03</span>
+
+
+        <div>
+
+            <span>03</span>
+
             <h3>Confirm your stay</h3>
-            <p>Complete the test payment within your 15-minute hold.</p>
+
+            <p>
+                Complete the test payment within your 15-minute hold.
+            </p>
+
         </div>
-    </div><a class="btn btn-primary mt-4" href="/student/register">Start your application →</a>
+
+    </div>
+
+
+    <a class="btn btn-primary naps-primary-button mt-4"
+       href="/student/register">
+
+        Start your application →
+
+    </a>
+
 </section>
-<section class="support" id="support">
-    <div class="container section-space">
-        <h2>Need assistance?</h2>
-        <details>
-            <summary>What happens when T3 is full?</summary>
-            <p>New reservations are declined until capacity becomes available.</p>
-        </details>
-        <details>
-            <summary>How do I cancel a booking?</summary>
-            <p>Sign in to your student dashboard and cancel your active reservation.</p>
-        </details>
-        <details>
-            <summary>Are payments real?</summary>
-            <p>No. This capstone uses Stripe test payments only.</p>
-        </details>
+
+<!-- NEW SECTION: Reviews on the Accommodation -->
+<section class="container section-space" id="reviews">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <p class="eyebrow dark">STUDENT STORIES</p>
+            <h2>Reviews on the Accommodation</h2>
+        </div>
+        <div class="text-warning fs-4">
+            ★★★★★ <span class="text-dark fs-6 ms-2">4.8 / 5 from 120+ residents</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Review 1 -->
+        <div class="col-md-4">
+            <div class="dash-card h-100 p-4 border shadow-sm">
+                <div class="text-warning mb-2">★★★★★</div>
+                <p class="fst-italic">"The booking process was so easy! I secured my room for T1 in under 5 minutes. The 15-minute hold gave me just enough time to grab my card and pay."</p>
+                <div class="d-flex align-items-center mt-4">
+                    <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 45px; height: 45px; font-weight: bold;">S</div>
+                    <div>
+                        <h4 class="mb-0 fs-6">Sarah Jenkins</h4>
+                        <small class="text-muted">International Student, T1</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="col-md-4">
+            <div class="dash-card h-100 p-4 border shadow-sm" style="border-top: 4px solid var(--red) !important;">
+                <div class="text-warning mb-2">★★★★★</div>
+                <p class="fst-italic">"I love that I can see exactly how many seats are left for T3 before I apply. The live availability tracking saved me from applying for a full trimester."</p>
+                <div class="d-flex align-items-center mt-4">
+                    <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 45px; height: 45px; font-weight: bold;">M</div>
+                    <div>
+                        <h4 class="mb-0 fs-6">Marcus Chen</h4>
+                        <small class="text-muted">Domestic Student, T3</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="col-md-4">
+            <div class="dash-card h-100 p-4 border shadow-sm">
+                <div class="text-warning mb-2">★★★★☆</div>
+                <p class="fst-italic">"The location map and Sydney weather widget on the dashboard are great touches. It helped my parents feel confident about where I was moving to."</p>
+                <div class="d-flex align-items-center mt-4">
+                    <div class="bg-secondary text-white rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 45px; height: 45px; font-weight: bold;">P</div>
+                    <div>
+                        <h4 class="mb-0 fs-6">Priya Sharma</h4>
+                        <small class="text-muted">Postgraduate, T2</small>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
+
+<section class="naps-support" id="support">
+
+    <div class="container naps-section">
+
+        <p class="naps-eyebrow">STUDENT INFORMATION</p>
+
+        <h2>Need assistance?</h2>
+
+
+        <details>
+
+            <summary>What happens when T3 is full?</summary>
+
+            <p>
+                New reservations are declined until capacity becomes available.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>How do I cancel a booking?</summary>
+
+            <p>
+                Sign in to your student dashboard and cancel your active reservation.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>Are payments real?</summary>
+
+            <p>
+                No. This capstone uses Stripe test payments only.
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
 {% endblock %}
